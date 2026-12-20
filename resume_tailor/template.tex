@@ -1,0 +1,123 @@
+\documentclass{resume}
+
+\usepackage{needspace}
+\usepackage[left=0.33in,top=0.33in,right=0.33in,bottom=0.33in]{geometry}
+
+\makeatletter
+\renewcommand{\name}[1]{\def\@name{\LARGE #1}}
+\makeatother
+
+\newcommand{\tab}[1]{\hspace{.2667\textwidth}\rlap{#1}}
+\newcommand{\itab}[1]{\hspace{0em}\rlap{#1}}
+\name{Sumanth Paila}
+\address{+1(619) 572-9348 \\ San Diego, CA \textbar{}
+{\href{mailto:sumanthpaila1@gmail.com}{sumanthpaila1@gmail.com} \\ \href{https://www.linkedin.com/in/sumanth-paila-5688bb1b7/}{linkedin.com} \\ \href{https://github.com/nomadicfoe}{github.com}}}
+
+\begin{document}
+\fontsize{9.5pt}{10.1pt}\selectfont
+
+%----------------------------------------------------------------------------------------
+%	SUMMARY
+%----------------------------------------------------------------------------------------
+\begin{rSection}{Summary}\vspace{-0.2em}
+Recent MS graduate with hands-on experience building, fine-tuning, and evaluating deep learning and LLM models in PyTorch and Hugging Face, plus signal processing pipelines, computer vision, edge deployment, and RAG. Tests models for correctness and data leakage, and ships them as tools other people can use.
+\end{rSection}\vspace{-0.6em}
+
+%----------------------------------------------------------------------------------------
+%	EDUCATION
+%----------------------------------------------------------------------------------------
+\begin{rSection}{Education}
+
+{\bf MS in Big Data Analytics}, San Diego State University, San Diego, California \hfill {Aug 2024 -- May 2026 | GPA: 3.76/4.0}
+\vspace{-0.4em}
+
+{\bf Bachelor of Technology in Computer Science and Systems Engineering}, Andhra University \hfill {2020 -- 2024 | GPA: 7.8/10}
+
+\end{rSection}\vspace{-0.6em}
+
+%----------------------------------------------------------------------------------------
+%	SKILLS
+%----------------------------------------------------------------------------------------
+\begin{rSection}{Skills}\vspace{-0.2em}
+
+\begin{tabular}{ @{} >{\bfseries}l @{\hspace{1ex}} l }
+Languages & Python (primary), C/C++, SQL, JavaScript \\
+Deep Learning \& LLM & PyTorch, Hugging Face, LoRA, quantization, YOLO, ONNX, TensorRT, Jetson, RAG, Pinecone, OpenCV \\
+Signal \& Time Series & Waveform processing, satellite time series, LSTM, LightGBM, PCA, clustering, hypothesis tests \\
+MLOps \& Cloud & AWS (S3, Lambda), Docker, GitHub Actions, MLflow, pytest, Git, FastAPI, PostgreSQL \\
+\end{tabular}
+
+\end{rSection}\vspace{-0.6em}
+
+%----------------------------------------------------------------------------------------
+%	EXPERIENCE
+%----------------------------------------------------------------------------------------
+\begin{rSection}{Experience}
+
+\textbf{Alpha Ring Inc.} \hfill {Jul 2026 -- Present} \\
+\textit{ML Research Engineer} \hfill {San Diego, CA}\vspace{-1.0em} \\
+\begin{itemize}\setlength\itemsep{-0.2em}
+  \item Built a \textbf{signal-processing pipeline} that turns raw oscilloscope voltage and current waveforms from a plasma experiment into per-run measures (voltage, resistance, noise, stability, arc events) for \textbf{900+ runs}. Replaced a four-rule stability filter with \textbf{event-level arc detection} that caught \textbf{94\%} of arcs marked by the team and flagged \textbf{18\%} of runs the old filter had passed as stable.
+  \item Used PCA, clustering, and gradient-boosted trees, validated by holding out whole days, to find three operating regimes (stable above 10 A and 1,700 G, pressure threshold near 2 torr). Delivered a reproducible Python pipeline and a report with effect sizes and uncertainty, presented in weekly reviews.
+  \item Built the computer vision pipeline for detecting small, low-contrast particle tracks in CR-39 nuclear-detector images. Combined OpenCV thresholding, circle fitting, uncertainty-based \textbf{active learning}, and expert review to fix bounding boxes on hard classes, then trained a \textbf{YOLO11m} three-class detector with staged fine-tuning and leakage-free validation, raising \textbf{mAP50 from 0.81 to 0.96}. Cut false positives from \textbf{200+ to 45}.
+  \item Deployed the model on an \textbf{NVIDIA Jetson Orin Nano (4GB)}: exported PyTorch FP32 to \textbf{ONNX}, built a \textbf{TensorRT INT8} engine, and went from \textbf{42 ms (24 FPS)} to \textbf{18 ms (55 FPS)} at \textbf{0.95 mAP50}. Profiled latency, memory, and throughput for FP32 vs INT8. Also packaged the model as a \textbf{PyQt desktop app} for non-technical lab users.
+  \item Versioned datasets, training runs, validation results, ONNX exports, TensorRT engines, and releases with \textbf{MLflow}, a frozen validation set, and seed-controlled splits, so results can be reproduced and a bad release rolled back. Added plausibility checks on auto-generated labels to catch bad data before training.
+\end{itemize}\vspace{0.2em}
+
+\textbf{SDSU Research Foundation (NSF, CARB)} \hfill {Oct 2024 -- Dec 2025} \\
+\textit{Research Assistant -- Geospatial ML, Crop Type Identification} \hfill {San Diego, CA}\vspace{-1.0em} \\
+\begin{itemize}\setlength\itemsep{-0.2em}
+  \item Built and maintained \textbf{AWS-ready data pipelines} (S3 and \textbf{Lambda} functions) for \textbf{1TB+} of satellite imagery. Handled tiling, reprojection, masking, interpolation, and \textbf{temporal alignment} of a full year of Sentinel-2 images into versioned \textbf{time series} training datasets.
+  \item Wrote reusable Python pipeline modules (pandas and the geo stack) and cut rerun time with batching and parallel processing, so new experiments were quick to start.
+  \item Benchmarked \textbf{LightGBM vs LSTM} on the pixel time series with config-driven runs, logging, and reproducible results. Raised accuracy from \textbf{73\% to 86\%} through tuning and class weighting.
+  \item Worked directly with California Air Resources Board (CARB) staff and geospatial researchers, turning their needs into reliable preprocessing pipelines and ML-ready datasets for emissions estimation.
+\end{itemize}\vspace{0.2em}
+
+\textbf{SDSU HDMA Lab (NSF)} \hfill {Oct 2024 -- Dec 2025} \\
+\textit{Research Assistant -- Computer Vision} \hfill {San Diego, CA}\vspace{-1.0em} \\
+\begin{itemize}\setlength\itemsep{-0.2em}
+  \item Built a pipeline that detects \textbf{homeless encampments} in \textbf{10,000+ street-view images} and dashcam video, and ran an \textbf{ablation study} across \textbf{Faster R-CNN, SSD, YOLOv8, RT-DETR, and RF-DETR} to set baselines.
+  \item Handled severe class imbalance with four training scenarios and SAM-based copy-paste augmentation, and built an \textbf{active learning loop} with Label Studio to pick which images to label next.
+  \item Quantized the chosen model to cut latency on video, and added a \textbf{review queue} so likely failures go to a person instead of straight through.
+\end{itemize}\vspace{0.2em}
+
+\textbf{Bhabha Atomic Research Center (BARC)} \hfill {Jun 2023 -- Jul 2024} \\
+\textit{Junior Research Apprentice} \hfill {Mumbai, India}\vspace{-1.0em} \\
+\begin{itemize}\setlength\itemsep{-0.2em}
+  \item Designed and built a \textbf{full-stack analytics tool} used by \textbf{5+ engineering teams} to find and analyze defect events in nuclear fission systems (Flask APIs, React dashboards, \textbf{50k+ records in MySQL}), and automated the \textbf{ETL process} for 100\% of defect logs, cutting manual reporting by \textbf{30 hours}.
+  \item Wrote technical documentation and test procedures so changes could be checked before release, and supported the tool in its first weeks in use, fixing reported bugs and adding requested features.
+  \item Wrote performance-critical algorithms in \textbf{C++} called from Python and \textbf{MPI-parallel} analysis that processed \textbf{140+ GB} of CascadeDB (IAEA) molecular dynamics simulation data in about an hour.
+\end{itemize}
+
+\end{rSection}\vspace{-0.6em}
+
+%----------------------------------------------------------------------------------------
+%	PROJECTS
+%----------------------------------------------------------------------------------------
+\Needspace{8\baselineskip}
+\begin{rSection}{Projects}
+
+\textbf{LLM Inference Parity Gate} \hfill {\href{https://github.com/nomadicfoe/llm-quant-analysis}{github.com/nomadicfoe/llm-quant-analysis}} \\
+\textit{Python, PyTorch, Hugging Face, PEFT, bitsandbytes, pytest, GitHub Actions}\vspace{-1.0em} \\
+\begin{itemize}\setlength\itemsep{-0.2em}
+  \item Built an automated output-parity gate that qualifies quantized LLM variants (\textbf{INT8, INT4, GPTQ, mixed precision}) against an \textbf{FP16 reference} using KL divergence, top-1 token agreement, held-out loss, and MBPP pass@1. Runs in \textbf{GitHub Actions} and fails the build on regression.
+  \item Measured the reference model's \textbf{noise floor} and required every threshold to sit at least 3x above it. Added bootstrap and Wilson confidence intervals and paired \textbf{McNemar tests}: INT4 loses 6.6 pass@1 points (significant), while GPTQ's 2.2 point loss is not distinguishable from noise.
+  \item Implemented \textbf{GPTQ from scratch in PyTorch}. It beat round-to-nearest on all 168 layers and recovered about 60\% of INT4's quality loss at the same 4 bits.
+  \item Traced a 4.2 point pass@1 drop to eager attention with padded batches, with model weights unchanged. Also found INT8 ran 4x slower than FP16 on a T4 at equal quality.
+\end{itemize}\vspace{0.2em}
+
+\textbf{KnowBase: Multi-Tenant RAG Platform and Browser Extension} \hfill {\textit{FastAPI, Pinecone, Celery, Redis, PostgreSQL}}\vspace{-1.0em} \\
+\begin{itemize}\setlength\itemsep{-0.2em}
+  \item Built a RAG backend with embeddings and \textbf{Pinecone} vector search over 8,400+ documents, serving a browser extension for Google Docs and Word. Routed LLM calls across Together AI, Anthropic, and OpenAI, and cut API calls by \textbf{70\%} with a Redis embedding cache.
+  \item Kept each tenant's data separate (Pinecone namespaces, PostgreSQL row-level security) and wrote \textbf{automated isolation tests} that check one tenant cannot see another's data.
+  \item Built an evaluation harness (Precision@K, Recall@K, MRR, faithfulness, latency) that raised retrieval accuracy from \textbf{33\% to 93\%}.
+\end{itemize}\vspace{0.2em}
+
+\textbf{EdgeFusion-VIO: Visual Odometry in Hard Conditions} \hfill {\textit{Apr 2025 -- May 2026}}\vspace{-1.0em} \\
+\begin{itemize}\setlength\itemsep{-0.2em}
+  \item Built a real-time visual odometry pipeline in \textbf{PyTorch, OpenCV, and C++} that flags degraded input (blur, low texture, bad lighting) before tracking fails: \textbf{81\%} flagged early, \textbf{16\%} fewer failures. \textbf{0.18 m ATE} on EuRoC, \textbf{4.3\% drift} on KITTI.
+\end{itemize}
+
+\end{rSection}
+
+\end{document}
